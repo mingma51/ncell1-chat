@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ne" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#1877f2">
+  <title>Ncell1 Chat</title>
+  <meta name="description" content="Ncell1 Chat - real-time room chat with AI bot. No login needed.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-10c.83 0 1.5-.67 1.5-1.5S16.33 7 15.5 7 14 7.67 14 8.5s.67 1.5 1.5 1.5zm-7 0C9.33 10 10 9.33 10 8.5S9.33 7 8.5 7 7 7.67 7 8.5 7.67 10 8.5 10zm3.5 7.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- ================= HOME / JOIN ================= -->
+  <section id="homeView" class="view">
+    <button class="theme-btn home-theme" type="button" aria-label="Toggle dark mode">🌙</button>
+    <div class="home-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <main class="home-card">
+      <div class="logo"><svg><use href="#i-chat"/></svg></div>
+      <h1>Ncell1 Chat</h1>
+      <p class="tagline">Room code diera sathi sanga chat garnus.<br>Login chaidaina — naam matra.</p>
+
+      <div id="configWarn" class="warn hidden">
+        ⚠️ Firebase config bharieko chaina. <b>firebase-config.js</b> ma tapai ko config paste garnus.
+      </div>
+
+      <div class="home-actions">
+        <button id="createBtn" class="btn primary big" type="button">✨ Create New Room</button>
+        <button id="joinToggleBtn" class="btn ghost big" type="button">🔑 Join Room</button>
+      </div>
+
+      <div id="joinPanel" class="join-panel hidden">
+        <label for="joinInput">Room Code ya Join Link</label>
+        <div class="join-row">
+          <input id="joinInput" type="text" inputmode="text" autocomplete="off" placeholder="123456 ya https://…?room=123456">
+          <button id="joinGo" class="btn primary" type="button">Join</button>
+        </div>
+      </div>
+
+      <ul class="chips">
+        <li>⚡ Real-time</li>
+        <li>🤖 AI Bot</li>
+        <li>🖼️ Photos</li>
+        <li>😀 Emoji</li>
+        <li>🌙 Dark mode</li>
+      </ul>
+      <p class="hint">Chat ma <code>/ai</code> lekhera Ncell1 Bot lai sodhnus.</p>
+    </main>
+  </section>
+
+  <!-- ================= CHAT ROOM ================= -->
+  <section id="roomView" class="view hidden">
+    <header class="room-head">
+      <button id="leaveBtn" class="icon-btn" type="button" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+      <div class="room-title">
+        <b id="roomTitle">Room 000000</b>
+        <small id="roomSub">0 online</small>
+      </div>
+      <button id="copyLinkBtn" class="pill-btn" type="button"><svg><use href="#i-link"/></svg><span class="hide-sm">Copy Link</span></button>
+      <button id="usersBtn" class="icon-btn badge-wrap" type="button" aria-label="Users"><svg><use href="#i-users"/></svg><span id="usersCount" class="badge">0</span></button>
+      <button id="botBtn" class="icon-btn" type="button" aria-label="Chat with Ncell1 Bot">🤖</button>
+      <button class="theme-btn icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <div id="connBar" class="conn-bar hidden">Reconnecting…</div>
+
+    <main id="messages" class="messages" aria-live="polite"></main>
+
+    <div id="typingBar" class="typing-bar"></div>
+
+    <footer class="composer">
+      <div id="emojiPanel" class="emoji-panel hidden"></div>
+      <div class="composer-row">
+        <button id="emojiBtn" class="icon-btn" type="button" aria-label="Emoji"><svg><use href="#i-smile"/></svg></button>
+        <button id="imgBtn" class="icon-btn" type="button" aria-label="Send image"><svg><use href="#i-image"/></svg></button>
+        <input id="fileInput" type="file" accept="image/*" hidden>
+        <textarea id="msgInput" rows="1" maxlength="2000" enterkeyhint="send" placeholder="Message… (/ai prashna)"></textarea>
+        <button id="sendBtn" class="send-btn" type="button" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+      </div>
+    </footer>
+  </section>
+
+</div>
+
+<!-- ================= SIDE PANELS ================= -->
+<div id="panelBackdrop" class="backdrop"></div>
+
+<aside id="usersPanel" class="panel" aria-label="Room info and users">
+  <div class="panel-head">
+    <b>Room info</b>
+    <button class="icon-btn" data-close-panel type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="panel-body">
+    <div class="room-info">
+      <small>Room Code</small>
+      <div class="code-big" id="panelCode">000000</div>
+      <div class="info-btns">
+        <button id="copyCode2" class="btn ghost sm" type="button">Copy Code</button>
+        <button id="copyLink2" class="btn primary sm" type="button">Copy Link</button>
+      </div>
+    </div>
+    <h3 class="sec-title">Users</h3>
+    <ul id="userList" class="user-list"></ul>
+  </div>
+  <div class="panel-foot">
+    <button id="leaveRoomBtn" class="btn danger" type="button">Leave Room</button>
+  </div>
+</aside>
+
+<aside id="botPanel" class="panel" aria-label="Private chat with Ncell1 Bot">
+  <div class="panel-head">
+    <div class="bot-title">
+      <span class="bot-avatar">🤖</span>
+      <div><b>Ncell1 Bot</b><small>Private chat • tapai matra dekhnuhunchha</small></div>
+    </div>
+    <button id="botClear" class="pill-btn" type="button">Clear</button>
+    <button class="icon-btn" data-close-panel type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div id="botMessages" class="messages bot-messages"></div>
+  <div id="botTyping" class="typing-bar"></div>
+  <div class="composer">
+    <div class="composer-row">
+      <textarea id="botInput" rows="1" maxlength="1500" enterkeyhint="send" placeholder="Bot lai sodhnus…"></textarea>
+      <button id="botSend" class="send-btn" type="button" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= MODALS ================= -->
+<div id="nameModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+  <div class="modal-card">
+    <h2 id="nameTitle">Tapai ko naam?</h2>
+    <p id="nameSub" class="muted">Chat ma yehi naam dekhinchha.</p>
+    <input id="nameInput" type="text" maxlength="24" autocomplete="nickname" placeholder="Jastai: Ram, Sita…">
+    <div class="modal-btns">
+      <button id="nameCancel" class="btn ghost" type="button">Cancel</button>
+      <button id="nameGo" class="btn primary" type="button">Continue</button>
+    </div>
+  </div>
+</div>
+
+<div id="createdModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="createdTitle">
+  <div class="modal-card">
+    <h2 id="createdTitle">Room tayar chha 🎉</h2>
+    <p class="muted">Yo code ya link sathi lai pathaunus.</p>
+    <div class="code-box">
+      <small>Room Code</small>
+      <div class="code-big" id="createdCode">000000</div>
+    </div>
+    <div class="link-box" id="createdLink">https://…</div>
+    <div class="modal-btns wrap">
+      <button id="copyCodeBtn" class="btn ghost" type="button">Copy Code</button>
+      <button id="copyCreatedLink" class="btn ghost" type="button">Copy Link</button>
+      <button id="shareBtn" class="btn ghost hidden" type="button">Share</button>
+    </div>
+    <button id="startBtn" class="btn primary block" type="button">Start Chatting</button>
+    <button id="createdClose" class="link-btn" type="button">Pachhi</button>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" aria-hidden="true"><img alt="Photo"></div>
+<div id="toast" class="toast" role="status"></div>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
