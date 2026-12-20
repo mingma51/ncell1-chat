@@ -1,26 +1,21 @@
-/* ==========================================================
-   Ncell1 Chat - CONFIG FILE
-   Yo file ma tapai ko Firebase config paste garnus.
-   (Firebase Console > Project settings > Your apps > Web app)
-   ========================================================== */
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
 
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://PASTE_YOUR_PROJECT_ID-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_YOUR_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyBlhuRE7fgflD3VovVyqNSR4qOogpzIbTA",
+  authDomain: "ncell1-chat.firebaseapp.com",
+  projectId: "ncell1-chat",
+  storageBucket: "ncell1-chat.firebasestorage.app",
+  messagingSenderId: "492984214860",
+  appId: "1:492984214860:web:1e91eaf2d2d5c1a44ddbe9",
+  measurementId: "G-X8Y5XGQT4L"
 };
 
-/* ==========================================================
-   AI BOT (Ncell1 Bot) - Google Gemini free API key
-   Key banaune: https://aistudio.google.com/apikey
-   Key ma "HTTP referrer" restriction launus (instructions hernus).
-   Key nahalda pani chat kaam garchha, tara /ai le jawaf dinna.
-   ========================================================== */
-const AI_CONFIG = {
-  apiKey: "PASTE_YOUR_GEMINI_API_KEY",
-  model: "gemini-2.5-flash"   // model nam change bhayo bhane yaha thapnus
-};
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app); 
